@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html ng-app="taskApp">
+
+<head>
+    <title>Task Manager SPA</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular-route.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js"></script>
+</head>
+
+<body>
+
+    <h1>Task Manager</h1>
+
+    <nav ng-show="loggedInUser">
+        <span class="user-info">Welcome, {{loggedInUser.name || loggedInUser.username}}!</span>
+        <a href="#!/dashboard">Dashboard</a>
+        <a href="#!/add-task">Add Task</a>
+        <a href="#!/completed">Completed</a>
+        <a href="#!/pending">Pending</a>
+        <span class="logout-btn" ng-click="logout()">Logout</span>
+    </nav>
+
+    <div ng-view></div>
+
+</body>
+
+</html>

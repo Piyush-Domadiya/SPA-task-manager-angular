@@ -1,0 +1,10 @@
+<h2>Completed Tasks</h2>
+
+<ul>
+    <li ng-repeat="task in tasks | filter:{status:'Completed'}">
+        <span class="task-title">{{task.title}}</span>
+        <div class="task-actions">
+            <button class="btn-delete" ng-click="deleteTask($index)">Delete</button>
+        </div>
+    </li>
+</ul>

@@ -1,0 +1,10 @@
+<h2>Pending Tasks</h2>
+
+<ul>
+    <li ng-repeat="task in tasks | filter:{status:'Pending'}">
+        <span class="task-title">{{task.title}}</span>
+        <div class="task-actions">
+            <button class="btn-toggle" ng-click="toggleStatus(task)">Mark Completed</button>
+        </div>
+    </li>
+</ul>

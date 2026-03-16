@@ -1,0 +1,16 @@
+<h2>Welcome, {{loggedInUser.name || loggedInUser.username}}!</h2>
+<p class="text-muted text-center" style="margin-top: -1rem; margin-bottom: 2rem;">Here is your task overview</p>
+
+<div class="search-container">
+    <input type="text" ng-model="searchText" placeholder="Search task...">
+</div>
+
+<ul>
+    <li ng-repeat="task in tasks | filter:searchText">
+        <span class="task-title">{{task.title}} - <strong>{{task.status}}</strong></span>
+        <div class="task-actions">
+            <button class="btn-toggle" ng-click="toggleStatus(task)">Toggle</button>
+            <button class="btn-delete" ng-click="deleteTask($index)">Delete</button>
+        </div>
+    </li>
+</ul>

@@ -1,0 +1,16 @@
+<div class="auth-container">
+    <h2>Login</h2>
+    <form name="loginForm" ng-submit="login()" novalidate>
+        <div class="form-group">
+            <input type="text" name="username" ng-model="user.username" placeholder="Username" required>
+            <span class="error-msg" ng-show="loginForm.username.$invalid && loginForm.username.$dirty">Username is required.</span>
+        </div>
+        <div class="form-group">
+            <input type="password" name="password" ng-model="user.password" placeholder="Password" required>
+            <span class="error-msg" ng-show="loginForm.password.$invalid && loginForm.password.$dirty">Password is required.</span>
+        </div>
+        <button type="submit" ng-disabled="loginForm.$invalid">Login</button>
+        <p class="auth-link">Don't have an account? <a href="#!/register">Register</a></p>
+    </form>
+    <div class="error-msg text-center" ng-show="loginError">{{ loginError }}</div>
+</div>
